@@ -1,4 +1,6 @@
+
 #include <stdio.h>
+#include <stdbool.h>
 
 
 unsigned char calclog2(unsigned char numero)
@@ -55,30 +57,82 @@ void validarHosts(unsigned char numeroHosts)
     }
 
 }
-
+void validaCombinacion(unsigned char numHosts, unsigned char numSubredes)
+{
+    /*calclog2(num) => regresa el nuumero de bits necesarios para obtener el numero deseado*/
+    if(!(calclog2(numHosts)+calclog2(numSubredes)<=8))
+    {
+        printf("El valor de hosts y subredes no es  valido");
+        printf("Bits necesarios de HOSTS: %d\n", calclog2(numHosts));
+        printf("Bits necesarios de SUBRED: %d\n", calclog2(numSubredes));
+    }
+    else
+    {
+        printf("Bits necesarios de HOSTS: %d\n", calclog2(numHosts));
+        printf("Bits necesarios de SUBRED: %d\n", calclog2(numSubredes));
+        if(calclog2(numSubredes)+calclog2(numHosts)==8)
+        {
+            imprimirTabla(calclog2(numSubredes));
+        }
+        else
+        {
+            imprimirTabla(calclog2(numSubredes)+(8-calclog2(numSubredes)-calclog2(numHosts)));
+        }
+    }
+}
 
 int main()
 {
-    unsigned char opc;
-    printf("MENU DE CALCULADORA  DE SUBNETEO PARA CLASE C\n");
-    scanf("%hhu",&opc);
-    switch(opc)
+    bool f=true;
+    while(f)
     {
-        case 1:
-            printf("Ingrese el numero de subredes que desea: \n");
-            scanf("%hhu", &opc);
-            validarSubredes(opc);
-            break;
-        case 2:
-            printf("Ingrese el numero de hosts utilizables deseados: \n");
-            scanf("%hhu", &opc);
-            opc=opc+2;
-            validarHosts(opc);
-            break;
-        case 3:
-            
-        default:
-            printf("Opcion no valida, intente de nuevo. \n");
-            break;
+        unsigned char opc;
+        printf("\n=====================================\n");
+        printf("1.- Subredes Necesarias.\n");
+        printf("2.- Hosts necesarios.\n");
+        printf("3.- Host y Subredes Necesarias.\n");
+        printf("4.- Salir.\n");
+        printf("=====================================\n");
+        printf("Ingrese una opcion: ");
+        scanf("%hhu",&opc);
+        switch(opc)
+        {
+            case 1:
+                printf("Ingrese el numero de subredes que desea: \n");
+                scanf("%hhu", &opc);
+                validarSubredes(opc);
+                f=true;
+                break;
+            case 2:
+                printf("Ingrese el numero de hosts utilizables deseados: \n");
+                scanf("%hhu", &opc);
+                opc=opc+2;
+                validarHosts(opc);
+                f=true;
+                break;
+            case 3:
+            {
+                unsigned int tempSR;
+                unsigned char numH, numSR;
+                printf("Ingrese el numero de hosts utilizables deseados:\n");
+                scanf("%u", &numH);
+                numH = (unsigned char)(numH + 2);
+                printf("Ingrese el numero de subredes que desea:\n");
+                scanf("%u", &tempSR);
+                numSR = (unsigned char)tempSR;
+                validaCombinacion(numH, numSR);
+                f=true;
+                break;
+
+            }
+            case 4:
+                f=false;
+                break;
+                
+            default:
+                printf("Opcion no valida, intente de nuevo. \n");
+                break;
+        }
     }
+    
 }
