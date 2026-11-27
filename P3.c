@@ -233,11 +233,10 @@ void LLC(int i)
     switch (t[i][16] & 3)
     {
         case 1:
-        printf("TRAMA S\n");
+        	printf("TRAMA S\n");
             printf("%s, N(r)=%d\n",supervision[(t[i][16] >> 2) & 3], (t[i][17] >> 1));
             break;
         case 3:
-        
             printf("TRAMA U\n");
                 if (t[i][16] & 16)
                     if(t[i][15]&1)
@@ -271,9 +270,7 @@ void IP(int i)
 }
 int main(){
     int i;
-    unsigned char numerotramas = 36;
-    printf("Numero de tramas a analizar:\n");
-    for (i = 0; i < numerotramas; i++){
+    for (i = 0; i < 36; i++){
 		printf("==================================");
         printf("\nTrama %d: ", i + 1);
 		printf("CABECERA ETHERNET\n");
